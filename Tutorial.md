@@ -20,8 +20,8 @@ ITHIM.baseline <- createITHIM( activeTransportFile = activeTransportFile,
 ```
 ## Update to Baseline Object
 Now we update the ITHIM object with the mean travel times provided by
-Metro, along with: _cv_ (coefficient of variation of active transport
-time) and _muNonTravel_ (overall mean leisure activity).
+the transportation modelers, along with: _cv_ (coefficient of variation of active transport
+time) and _muNonTravel_ (overall mean leisure activity) and _cvNonTravel_ the coefficient of variation for leisure activity.
 
 ```{r ITHIMObjs, message = FALSE, eval = TRUE, warning = FALSE, error = TRUE, echo = TRUE}
 ITHIM.baseline <- update(ITHIM.baseline, list(
@@ -57,7 +57,6 @@ we use the function _tabulateResults_ and output the results to _results.csv_
 
 ```{r results, message = FALSE, eval = TRUE, warning = FALSE, error = TRUE, echo = TRUE, tidy.opts=list(width.cutoff=250)}
 results.df <- tabulateResults(ITHIM.baseline, ITHIM.scenario.list)
-write.csv(results.df, file = "~/Portland/results.csv", quote = FALSE, row.names = FALSE)
 head(results.df)
 ```
 
