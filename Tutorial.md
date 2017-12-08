@@ -14,7 +14,9 @@ activeTransportFile <- system.file("activeTravelOHAS.csv", package = "ITHIM")
 GBDFile <- system.file("gbd_Manuscript_2011-2015.csv", package = "ITHIM")
 FFile <- system.file("F.portland.11_21_2017.csv", package = "ITHIM")
 
-ITHIM.baseline <- createITHIM( activeTransportFile = activeTransportFile, GBDFile = GBDFile, FFile = FFile)
+ITHIM.baseline <- createITHIM( activeTransportFile = activeTransportFile,
+                                           GBDFile = GBDFile,
+                                             FFile = FFile )
 ```
 ## Update to Baseline Object
 Now we update the ITHIM object with the mean travel times provided by
