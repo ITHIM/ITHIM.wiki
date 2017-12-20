@@ -33,7 +33,16 @@ ITHIM.baseline <- update(ITHIM.baseline, list(
                                              quantiles = c(0.1,0.3,0.5,0.7,0.9)
                                              ))
 ```
-### Scenarios
+
+### Inspect Baseline Object
+```{r ITHIMBase, message = FALSE, eval = TRUE, warning = FALSE, error = TRUE, echo = TRUE}
+getWalkTime(ITHIM.baseline, form = 1)
+getCycleTime(ITHIM.baseline, form = 1)
+getMeans(ITHIM.baseline)
+ITHIM.baseline
+```
+
+## Scenarios
 Now we construct four scenarios by updating the mean walk and cycle
 times.
 
