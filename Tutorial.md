@@ -56,7 +56,7 @@ To tabulate the percent change in disease burden across all scenarios
 we use the function _tabulateResults_ and output the results to _results.csv_
 
 ```{r results, message = FALSE, eval = TRUE, warning = FALSE, error = TRUE, echo = TRUE, tidy.opts=list(width.cutoff=250)}
-results.df <- tabulateResults(ITHIM.baseline, ITHIM.scenario.list)
+results.df <- superTabulate(ITHIM.baseline, ITHIM.scenario.list)
 head(results.df)
 ```
 
