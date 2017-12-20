@@ -103,6 +103,29 @@ head(results.df)
 ## 6 ITHIM.2027.constrained BreastCancer   M ageClass6     deaths     0
 ```
 
+
+```r
+#muwt <- 44.91
+results <- data.frame()
+AF <- c()
+deltaB <- c()
+muwtVec <- seq(1,120,length.out = 10)
+muctVec <- muwtVec
+for( muwt in muwtVec){
+    for( muct in muctVec){
+        ITHIM.test <- update(ITHIM.baseline, list(muwt = muwt, muct = muct, cv = 1.6475, EXCEL = TRUE))
+        #AF <- c(AF,getAF(ITHIM.baseline, ITHIM.test)$BreastCancer)
+        deltaB <- deltaBurden(ITHIM.baseline, ITHIM.test, bur = "daly", dis = "all")
+        subresults <- data.frame( muwt = muwt, muct = muct, deltaB = deltaB )
+        results <- rbind(results, subresults)
+    }
+}
+plot(results$muwt, results$deltaB)
+```
+
+![plot of chunk test](figure/test-1.png)
+
+
 #### Session Info
 
 ```r
@@ -126,16 +149,15 @@ sessionInfo()
 ## [13] tidyverse_1.2.1 devtools_1.12.0 knitr_1.17     
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] Rcpp_0.12.14     cellranger_1.1.0 compiler_3.3.1   git2r_0.15.0     plyr_1.8.4       bindr_0.1       
-##  [7] tools_3.3.1      digest_0.6.12    lubridate_1.7.1  jsonlite_1.5     evaluate_0.10.1  memoise_1.0.0   
-## [13] nlme_3.1-128     gtable_0.2.0     lattice_0.20-33  pkgconfig_2.0.1  rlang_0.1.4      psych_1.7.8     
-## [19] cli_1.0.0        rstudioapi_0.7   curl_3.0         parallel_3.3.1   haven_1.1.0      xml2_1.1.1      
-## [25] withr_1.0.2      httr_1.3.1       hms_0.3          grid_3.3.1       glue_1.2.0       R6_2.2.2        
-## [31] readxl_1.0.0     foreign_0.8-66   modelr_0.1.1     magrittr_1.5.0   scales_0.4.1     rvest_0.3.2     
-## [37] assertthat_0.2.0 mnormt_1.5-5     colorspace_1.2-7 stringi_1.1.6    lazyeval_0.2.1   munsell_0.4.3   
-## [43] broom_0.4.3      markdown_0.8     crayon_1.3.4
+##  [1] haven_1.1.0      lattice_0.20-33  colorspace_1.2-7 rlang_0.1.4      foreign_0.8-66   glue_1.2.0      
+##  [7] withr_1.0.2      modelr_0.1.1     readxl_1.0.0     bindr_0.1        plyr_1.8.4       munsell_0.4.3   
+## [13] gtable_0.2.0     cellranger_1.1.0 rvest_0.3.2      psych_1.7.8      memoise_1.0.0    evaluate_0.10.1 
+## [19] parallel_3.3.1   curl_3.0         markdown_0.8     highr_0.6        broom_0.4.3      Rcpp_0.12.14    
+## [25] scales_0.4.1     jsonlite_1.5     mnormt_1.5-5     hms_0.3          digest_0.6.12    stringi_1.1.6   
+## [31] grid_3.3.1       cli_1.0.0        tools_3.3.1      magrittr_1.5.0   lazyeval_0.2.1   crayon_1.3.4    
+## [37] pkgconfig_2.0.1  xml2_1.1.1       lubridate_1.7.1  assertthat_0.2.0 httr_1.3.1       rstudioapi_0.7  
+## [43] R6_2.2.2         nlme_3.1-128     git2r_0.15.0     compiler_3.3.1
 ```
-
 
 
 
