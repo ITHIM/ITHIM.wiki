@@ -11,7 +11,7 @@ Next we use three files to create an ITHIM R object.
 
 ```{r InputFiles, message = FALSE, eval = TRUE, warning = FALSE, error = TRUE, echo = TRUE}
 activeTransportFile <- system.file("activeTravelOHAS.csv", package = "ITHIM")
-GBDFile <- system.file("gbd_Manuscript_2011-2015.csv", package = "ITHIM")
+GBDFile <- system.file("portland-burden-sgy-reformatted.csv", package = "ITHIM")
 FFile <- system.file("F.portland.11_21_2017.csv", package = "ITHIM")
 
 ITHIM.baseline <- createITHIM( activeTransportFile = activeTransportFile,
