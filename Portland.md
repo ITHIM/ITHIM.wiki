@@ -103,28 +103,29 @@ head(results.df)
 ## 6 ITHIM.2027.constrained BreastCancer   M ageClass6     deaths     0
 ```
 
+### Estimate the slope of delta burden vs. cycling time
+
 
 ```r
-#muwt <- 44.91
 results <- data.frame()
 AF <- c()
 deltaB <- c()
-muwtVec <- seq(1,120,length.out = 10)
-muctVec <- muwtVec
+muctVec <- seq(getMeans(ITHIM.baseline)$cycle,120,length.out = 25)
+muwtVec <- getMeans(ITHIM.baseline)$walk
+
 for( muwt in muwtVec){
     for( muct in muctVec){
-        ITHIM.test <- update(ITHIM.baseline, list(muwt = muwt, muct = muct, cv = 1.6475, EXCEL = TRUE))
-        #AF <- c(AF,getAF(ITHIM.baseline, ITHIM.test)$BreastCancer)
+        ITHIM.test <- update(ITHIM.baseline, list(muwt = muwt, muct = muct, EXCEL = TRUE))
         deltaB <- deltaBurden(ITHIM.baseline, ITHIM.test, bur = "daly", dis = "all")
         subresults <- data.frame( muwt = muwt, muct = muct, deltaB = deltaB )
         results <- rbind(results, subresults)
     }
 }
-plot(results$muwt, results$deltaB)
+
+slope <- lm(deltaB ~ muct, data = results)$coeff["muct"]
 ```
 
-![plot of chunk test](figure/test-1.png)
-
+We avert 14.7 DALYs per minute increase in cycling mean.
 
 #### Session Info
 
