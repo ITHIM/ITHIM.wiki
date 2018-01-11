@@ -1,4 +1,6 @@
 
+Install the development version of ITHIM using 'devtools'
+
 ```{r ITHIMBasline, message = FALSE, eval = TRUE, warning = FALSE, error = TRUE, echo = TRUE}
 library("devtools")
 install_github("ITHIM/ITHIM", ref="devel")
